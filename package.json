@@ -1,0 +1,87 @@
+{
+  "publisher": "MarkSamios",
+  "name": "simple-navigation-history",
+  "displayName": "Simple Navigation History",
+  "description": "Tracks the files you visit and provides simple back and forward navigation through your file history.",
+  "version": "0.1.6",
+  "engines": {
+    "vscode": "^1.125.0"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "categories": [
+    "Navigation"
+  ],
+  "main": "./out/navigation-history.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "simpleNavigationHistory.goBack",
+        "title": "Navigation History: Back",
+        "icon": "$(arrow-left)"
+      },
+      {
+        "command": "simpleNavigationHistory.goForward",
+        "title": "Navigation History: Forward",
+        "icon": "$(arrow-right)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "simpleNavigationHistory.goForward",
+        "key": "ctrl+numpad_multiply"
+      },
+      {
+        "command": "simpleNavigationHistory.goBack",
+        "key": "ctrl+numpad_divide"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "Navigation History",
+      "properties": {
+        "simpleNavigationHistory.maxItems": {
+          "type": "number",
+          "default": 30,
+          "description": "Maximum history items stored per editor group."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "compile": "tsc -p .",
+    "watch": "tsc -w",
+    "package": "vsce package",
+    "vscode:prepublish": "npm run compile"
+  },
+  "keywords": [
+    "files",
+    "focus",
+    "productivity",
+    "explorer",
+    "quick access"
+  ],
+  "author": "Mark Samios",
+  "license": "GPL-3.0",
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "@types/vscode": "^1.125.0",
+    "@vscode/vsce": "^3.9.2",
+    "typescript": "^7.0.2"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/enigma1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/enigma1/simple-navigation-history.git"
+  },
+  "homepage": "https://github.com/enigma1/simple-navigation-history#readme",
+  "bugs": {
+    "url": "https://github.com/enigma1/simple-navigation-history/issues"
+  },
+  "icon": "images/icon.png"
+}
