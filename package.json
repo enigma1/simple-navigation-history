@@ -3,7 +3,7 @@
   "name": "simple-navigation-history",
   "displayName": "Simple Navigation History",
   "description": "Tracks the files you visit and provides simple back and forward navigation through your file history.",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "engines": {
     "vscode": "^1.125.0"
   },
@@ -11,7 +11,7 @@
     "onStartupFinished"
   ],
   "categories": [
-    "Navigation"
+    "Other"
   ],
   "main": "./out/navigation-history.js",
   "contributes": {
