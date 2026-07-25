@@ -139,15 +139,33 @@ const openEntry = async (entry: FileEntry, group: vscode.ViewColumn) => {
 export const activate = (context: vscode.ExtensionContext) => {
   // vscode.window.showInformationMessage('Simple Navigation History started');
 
-  const config = vscode.workspace.getConfiguration(extId);
-  const { maxItems: maxHistory } = getConfig();
-
   context.subscriptions.push(
     vscode.window.onDidChangeActiveTextEditor((editor) => {
       if (!editor || isNavigating) {
         return;
       }
-      addToHistory(editor, maxHistory);
+
+      addToHistory(editor, getConfig().maxItems);
+    }),
+
+    vscode.window.onDidChangeTextEditorSelection((event) => {
+      if (isNavigating) {
+        return;
+      }
+
+      const group = event.textEditor.viewColumn;
+
+      if (!group) {
+        return;
+      }
+
+      const state = getGroupState(group);
+
+      const current = state.history[state.currentIndex];
+
+      if (current && current.uri === event.textEditor.document.uri.toString()) {
+        current.position = event.selections[0].active;
+      }
     }),
 
     vscode.window.tabGroups.onDidChangeTabs(() => {
