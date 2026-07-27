@@ -1,6 +1,6 @@
 ## Simple Navigation History
 
-A simple file navigation history that tracks visited files and provides back and forward navigation without cursor location history. The history is maintained per editor group and duplicate files are eliminated with the last files accessed set at the currently tracked position.
+A simple file navigation history that tracks visited files and provides back and forward navigation without cursor location history. History is maintained per editor group, duplicate files are eliminated, and entries ahead of or behind the current position can be cleared to keep navigation focused.
 
 ---
 ## Support This Project
@@ -52,7 +52,18 @@ After closing `FileB` the chain becomes
 `FileA → FileC`
 
 
+### Navigation History Control
+
 The history only contains files that are still available in the editor group.
+
+In addition to Back and Forward navigation, the extension lets you trim the navigation history around the current position.
+
+- `Erase Ahead` removes all entries after the current file position.
+
+- `Erase Behind` removes all entries before the current file position.
+
+This is useful when you want to discard an old navigation path and continue working from the current location.
+
 
 ### Editor Group Support
 
@@ -78,10 +89,24 @@ File → Preferences → Keyboard Shortcuts
 
 Search for: `Simple Navigation History`
 
-You can assign your preferred keyboard shortcuts to:
+| Action | Shortcut |
+|--------|----------|
+| Back | `Ctrl + Numpad /` |
+| Forward | `Ctrl + Numpad *` |
+| Erase Ahead | `Ctrl + Numpad +` |
+| Erase Behind | `Ctrl + Numpad -` |
 
-- `Simple Navigation History: Back`
-- `Simple Navigation History: Forward`
+These shortcuts can be customized.
+
+Open:
+
+**File → Preferences → Keyboard Shortcuts**
+
+Search for:
+
+`Simple Navigation History`
+
+You can assign your preferred shortcuts to any of the extension's commands.
 
 The extension does not require specific default shortcuts and can be configured to match your existing keyboard or mouse navigation setup.
 
@@ -104,9 +129,10 @@ appList.Push({ procName: "code.exe", lockKeys: ["CapsLock", "NumLock"] })
 XButton1:: Send("^{NumpadDiv}")
 XButton2:: Send("^{NumpadMult}")
 
-; Ctrl + mouse → keep original behavior
-~^XButton1:: return
-~^XButton2:: return
+; Prune history
+^XButton1:: Send("^{NumpadSub}")
+^XButton2:: Send("^{NumpadAdd}")
+
 #HotIf
 ```
 

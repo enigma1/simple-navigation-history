@@ -3,7 +3,7 @@
   "name": "simple-navigation-history",
   "displayName": "Simple Navigation History",
   "description": "Tracks the files you visit and provides simple back and forward navigation through your file history.",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "engines": {
     "vscode": "^1.125.0"
   },
@@ -18,13 +18,19 @@
     "commands": [
       {
         "command": "simpleNavigationHistory.goBack",
-        "title": "Navigation History: Back",
-        "icon": "$(arrow-left)"
+        "title": "Simple Navigation History: Back"
       },
       {
         "command": "simpleNavigationHistory.goForward",
-        "title": "Navigation History: Forward",
-        "icon": "$(arrow-right)"
+        "title": "Simple Navigation History: Forward"
+      },
+      {
+        "command": "simpleNavigationHistory.eraseAhead",
+        "title": "Simple Navigation History: Erase Ahead"
+      },
+      {
+        "command": "simpleNavigationHistory.eraseBehind",
+        "title": "Simple Navigation History: Erase Behind"
       }
     ],
     "keybindings": [
@@ -35,6 +41,14 @@
       {
         "command": "simpleNavigationHistory.goBack",
         "key": "ctrl+numpad_divide"
+      },
+      {
+        "command": "simpleNavigationHistory.eraseAhead",
+        "key": "ctrl+numpad_add"
+      },
+      {
+        "command": "simpleNavigationHistory.eraseBehind",
+        "key": "ctrl+numpad_subtract"
       }
     ],
     "configuration": {

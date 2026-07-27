@@ -118,6 +118,35 @@ const goForward = async () => {
   await openEntry(state.history[state.currentIndex], group);
 };
 
+const eraseAhead = () => {
+  const editor = vscode.window.activeTextEditor;
+  const group = editor?.viewColumn;
+
+  if (!group) {
+    return;
+  }
+  const state = getGroupState(group);
+  state.history.length = state.currentIndex + 1;
+};
+
+const eraseBehind = () => {
+  const editor = vscode.window.activeTextEditor;
+  const group = editor?.viewColumn;
+
+  if (!group) {
+    return;
+  }
+
+  const state = getGroupState(group);
+
+  if (state.currentIndex <= 0) {
+    return;
+  }
+
+  state.history.splice(0, state.currentIndex);
+  state.currentIndex = 0;
+};
+
 const openEntry = async (entry: FileEntry, group: vscode.ViewColumn) => {
   isNavigating = true;
 
@@ -176,6 +205,10 @@ export const activate = (context: vscode.ExtensionContext) => {
 
     vscode.commands.registerCommand(`${extId}.goBack`, () => goBack()),
     vscode.commands.registerCommand(`${extId}.goForward`, () => goForward()),
+    vscode.commands.registerCommand(`${extId}.eraseBehind`, () =>
+      eraseBehind(),
+    ),
+    vscode.commands.registerCommand(`${extId}.eraseAhead`, () => eraseAhead()),
   );
 
   context.subscriptions.push(
